@@ -2,10 +2,6 @@
 
 elsayed elmandouh - 20596379 - reinforcement learning - queen's university
 
-[![github](https://img.shields.io/badge/GitHub-elsayedelmandoh-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elsayedelmandoh/cisc-856-assignment-3)
-[![x](https://img.shields.io/badge/X-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://x.com/aangpy)
-[![linkedin](https://img.shields.io/badge/elsayed-linkedin-0077b5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/elsayed-elmandoh-b5849a1b8/)
-
 ---
 
 ## table of contents
@@ -187,6 +183,4 @@ full report at [`docs/03-deliverables/01-report.pdf`](docs/03-deliverables/01-re
 
 ## Author
 
-developed by
-
-* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+elsayed elmandoh - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
