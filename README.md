@@ -1,45 +1,45 @@
-# cisc 856 assignment 3 — implementing and analyzing td algorithms
+# CISC 856 Assignment 3 — Implementing and Analyzing TD Algorithms
 
-elsayed elmandouh - 20596379 - reinforcement learning - queen's university
-
----
-
-## table of contents
-
-- [overview](#overview)
-- [gridworld environment](#gridworld-environment)
-- [algorithms](#algorithms)
-- [setup](#setup)
-- [usage](#usage)
-- [project structure](#project-structure)
-- [results](#results)
-- [report](#report)
-- [author](#author)
+Elsayed Elmandouh - 20596379 - Reinforcement Learning - Queen's University
 
 ---
 
-## overview
+## Table of Contents
 
-Implementation and analysis of two fundamental TD control algorithms **SARSA** (on-policy) and **Q-learning** (off-policy) in a 10×9 gridworld environment with walls, a start state, and a goal state.
+- [Overview](#overview)
+- [GridWorld environment](#gridworld-environment)
+- [Algorithms](#algorithms)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Project structure](#project-structure)
+- [Results](#results)
+- [Report](#report)
+- [Author](#author)
 
-### algorithms implemented
+---
 
-| algorithm | type | update rule |
+## Overview
+
+Implementation and analysis of two fundamental TD control algorithms **SARSA** (on-policy) and **Q-learning** (off-policy) in a 10×9 GridWorld environment with walls, a start state, and a goal state.
+
+### Algorithms implemented
+
+| Algorithm | Type | Update rule |
 |-----------|------|-------------|
-| **SARSA** | on-policy TD control | `Q(s,a) += α[r + γ Q(s',a') – Q(s,a)]` |
-| **Q-learning** | off-policy TD control | `Q(s,a) += α[r + γ max<sub>a'</sub> Q(s',a') – Q(s,a)]` |
+| **SARSA** | On-policy TD control | `Q(s,a) += α[r + γ Q(s',a') – Q(s,a)]` |
+| **Q-learning** | Off-policy TD control | `Q(s,a) += α[r + γ max<sub>a'</sub> Q(s',a') – Q(s,a)]` |
 
 ---
 
-## gridworld environment
+## GridWorld environment
 
 A 10-column × 9-row grid with wall cells (-1), empty cells (0, reward 0), and a single goal cell (+10). The agent starts at the top-left interior and must navigate around walls to reach the goal. Bumping into a wall incurs a penalty of -5 and the agent stays in place. Reaching the goal yields +10 and resets to the start state.
 
-- **states** - each (row, col) position on the grid
-- **actions** - up (0), right (1), down (2), left (3)
-- **rewards** - -5 for walls, +10 for goal, 0 otherwise
-- **discount factor** - γ = 0.9
-- **grid layout** (9 rows × 10 cols):
+- **States** - each (row, col) position on the grid
+- **Actions** - up (0), right (1), down (2), left (3)
+- **Rewards** - -5 for walls, +10 for goal, 0 otherwise
+- **Discount factor** - γ = 0.9
+- **Grid layout** (9 rows × 10 cols):
 
 ```
 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
@@ -55,7 +55,7 @@ A 10-column × 9-row grid with wall cells (-1), empty cells (0, reward 0), and a
 
 ---
 
-## algorithms
+## Algorithms
 
 ### SARSA (on-policy)
 
@@ -67,7 +67,7 @@ The update uses **max<sub>a'</sub> Q(S', a')** - the greedy value of the best ac
 
 ---
 
-## setup
+## Setup
 
 ```bash
 # clone repository
@@ -84,7 +84,7 @@ pip install -r requirements.txt
 
 ---
 
-## usage
+## Usage
 
 ```bash
 # run main program (generates figures + prints q-tables)
@@ -94,20 +94,20 @@ python app.py
 jupyter notebook notebooks/01-assignment-3.ipynb
 ```
 
-### generated outputs
+### Generated outputs
 
-| file | description |
+| File | Description |
 |------|-------------|
-| `docs/02-results/sarsa_q_values.png` | action-value functions learned by SARSA |
-| `docs/02-results/sarsa_policy.png` | greedy policy extracted from SARSA Q-table |
-| `docs/02-results/qlearning_q_values.png` | action-value functions learned by Q-learning |
-| `docs/02-results/qlearning_policy.png` | greedy policy extracted from Q-learning Q-table |
-| `docs/02-results/td_epsilon_comparison.png` | average reward vs steps for ε ∈ {0.1, 0.5, 1.0} |
-| `docs/02-results/td_sarsa_vs_qlearning.png` | direct SARSA vs Q-learning comparison at ε = 0.1 |
+| `docs/02-results/sarsa_q_values.png` | Action-value functions learned by SARSA |
+| `docs/02-results/sarsa_policy.png` | Greedy policy extracted from SARSA Q-table |
+| `docs/02-results/qlearning_q_values.png` | Action-value functions learned by Q-learning |
+| `docs/02-results/qlearning_policy.png` | Greedy policy extracted from Q-learning Q-table |
+| `docs/02-results/td_epsilon_comparison.png` | Average reward vs steps for ε ∈ {0.1, 0.5, 1.0} |
+| `docs/02-results/td_sarsa_vs_qlearning.png` | Direct SARSA vs Q-learning comparison at ε = 0.1 |
 
 ---
 
-## project structure
+## Project structure
 
 ```
 cisc-856-assignment-3/
@@ -140,47 +140,47 @@ cisc-856-assignment-3/
 
 ---
 
-## results
+## Results
 
-### single-run reward (ε = 0.1, 100k steps)
+### Single-run reward (ε = 0.1, 100k steps)
 
-| algorithm | mean reward |
+| Algorithm | Mean reward |
 |-----------|-------------|
 | SARSA     | 0.56        |
 | Q-learning | 0.94       |
 
 Q-learning achieves higher average reward because its off-policy update converges to the optimal Q* directly, while SARSA's on-policy update learns a policy that remains exploration-conditioned.
 
-### epsilon comparison
+### Epsilon comparison
 
 The epsilon-sweep experiment (ε = 0.1, 0.5, 1.0) reveals:
 
-- **ε = 0.1** - best overall performance for both algorithms. Low exploration means the agent spends most of its time exploiting learned values, leading to faster convergence and higher reward.
-- **ε = 0.5** - moderate exploration slows convergence. The agent takes random actions half the time, accumulating more wall penalties.
-- **ε = 1.0** - fully random behaviour. Neither algorithm can converge meaningfully; reward hovers near zero.
+- **ε = 0.1** - Best overall performance for both algorithms. Low exploration means the agent spends most of its time exploiting learned values, leading to faster convergence and higher reward.
+- **ε = 0.5** - Moderate exploration slows convergence. The agent takes random actions half the time, accumulating more wall penalties.
+- **ε = 1.0** - Fully random behaviour. Neither algorithm can converge meaningfully; reward hovers near zero.
 
-### figures
+### Figures
 
 | SARSA action-values | Q-learning action-values |
 |:---:|:---:|
-| ![sarsa q-values](docs/02-results/sarsa_q_values.png) | ![qlearning q-values](docs/02-results/qlearning_q_values.png) |
+| ![SARSA Q-values](docs/02-results/sarsa_q_values.png) | ![Q-learning Q-values](docs/02-results/qlearning_q_values.png) |
 
 | SARSA policy | Q-learning policy |
 |:---:|:---:|
-| ![sarsa policy](docs/02-results/sarsa_policy.png) | ![qlearning policy](docs/02-results/qlearning_policy.png) |
+| ![SARSA policy](docs/02-results/sarsa_policy.png) | ![Q-learning policy](docs/02-results/qlearning_policy.png) |
 
-| epsilon comparison | SARSA vs QL |
+| Epsilon comparison | SARSA vs QL |
 |:---:|:---:|
-| ![epsilon comparison](docs/02-results/td_epsilon_comparison.png) | ![sarsa vs qlearning](docs/02-results/td_sarsa_vs_qlearning.png) |
+| ![Epsilon comparison](docs/02-results/td_epsilon_comparison.png) | ![SARSA vs Q-learning](docs/02-results/td_sarsa_vs_qlearning.png) |
 
 ---
 
-## report
+## Report
 
-full report at [`docs/03-deliverables/01-report.pdf`](docs/03-deliverables/01-report.pdf).
+Full report at [`docs/03-deliverables/01-report.pdf`](docs/03-deliverables/01-report.pdf).
 
 ---
 
 ## Author
 
-elsayed elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
