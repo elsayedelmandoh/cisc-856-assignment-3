@@ -183,4 +183,4 @@ full report at [`docs/03-deliverables/01-report.pdf`](docs/03-deliverables/01-re
 
 ## Author
 
-elsayed elmandoh - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
