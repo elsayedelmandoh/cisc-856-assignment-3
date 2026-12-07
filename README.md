@@ -1,6 +1,6 @@
 # CISC 856 Assignment 3 — Implementing and Analyzing TD Algorithms
 
-Elsayed Elmandouh - 20596379 - Reinforcement Learning - Queen's University
+Elsayed Elmandoh - 20596379 - Reinforcement Learning - Queen's University
 
 ---
 
