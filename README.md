@@ -185,7 +185,8 @@ full report at [`docs/03-deliverables/01-report.pdf`](docs/03-deliverables/01-re
 
 ---
 
-## author
+## Author
 
-elsayed elmandoh - nlp engineer - [linktree](https://linktr.ee/elsayedelmandoh)
+developed by
 
+* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
